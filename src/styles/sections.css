@@ -1,0 +1,166 @@
+/* ═══════════════════════════════════════════════════════
+   LAZY DEVELOPER — Shared Section Styles
+   Used by all new sections for consistent design system.
+   ═══════════════════════════════════════════════════════ */
+
+/* ─── Section base ─── */
+.ld-section {
+  position: relative;
+  overflow: hidden;
+  padding: 7.5rem 0;
+}
+
+.ld-section--dark {
+  background: var(--color-bg-dark);
+}
+
+.ld-section--light {
+  background: var(--color-white);
+}
+
+.ld-section--gray {
+  background: var(--color-bg-light);
+}
+
+/* ─── Container ─── */
+.ld-container {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 2.5rem;
+}
+
+/* ─── Section header ─── */
+.ld-section-header {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 4rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.ld-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 1rem;
+  background: rgba(37, 99, 235, 0.08);
+  border: 1px solid rgba(37, 99, 235, 0.18);
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+}
+
+.ld-eyebrow--dark {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.15);
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.ld-h2 {
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  color: var(--color-text-primary);
+}
+
+.ld-h2--dark {
+  color: var(--color-white);
+}
+
+.ld-h2-gradient {
+  background: linear-gradient(135deg, #2563EB 0%, #4F46E5 60%, #7C3AED 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.ld-subtitle {
+  font-size: 1.1rem;
+  color: var(--color-text-secondary);
+  line-height: 1.75;
+  max-width: 560px;
+}
+
+.ld-subtitle--dark {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* ─── Buttons ─── */
+.ld-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 56px;
+  padding: 0 1.75rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border-radius: 9999px;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition: all 250ms ease;
+  font-family: inherit;
+  white-space: nowrap;
+}
+
+.ld-btn--primary {
+  background: linear-gradient(135deg, #2563EB, #1D4ED8);
+  color: white;
+  box-shadow: 0 4px 16px rgba(37, 99, 235, 0.3);
+}
+
+.ld-btn--primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(37, 99, 235, 0.42);
+}
+
+.ld-btn--secondary {
+  background: white;
+  color: var(--color-text-primary);
+  border: 1.5px solid var(--color-border);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+.ld-btn--secondary:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+  transform: translateY(-2px);
+}
+
+.ld-btn--outline-white {
+  background: transparent;
+  color: white;
+  border: 1.5px solid rgba(255,255,255,0.35);
+}
+
+.ld-btn--outline-white:hover {
+  background: rgba(255,255,255,0.1);
+  border-color: rgba(255,255,255,0.6);
+}
+
+/* ─── Section divider blobs ─── */
+.ld-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+}
+
+/* ─── Responsive ─── */
+@media (max-width: 1024px) {
+  .ld-section { padding: 5.5rem 0; }
+  .ld-container { padding: 0 1.5rem; }
+}
+
+@media (max-width: 640px) {
+  .ld-section { padding: 4.5rem 0; }
+  .ld-container { padding: 0 1rem; }
+  .ld-section-header { margin-bottom: 2.5rem; }
+}

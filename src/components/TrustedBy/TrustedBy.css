@@ -1,0 +1,91 @@
+/* ── TrustedBy Section ── */
+.trusted-section {
+  padding: 4rem 0;
+  border-top: 1px solid var(--color-border-light);
+  border-bottom: 1px solid var(--color-border-light);
+}
+
+.trusted-header {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+.trusted-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--color-text-muted);
+}
+
+/* ── Scroll Track ── */
+.trusted-track-wrap {
+  position: relative;
+  overflow: hidden;
+}
+
+.trusted-fade-left,
+.trusted-fade-right {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 120px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.trusted-fade-left  { left: 0;  background: linear-gradient(90deg, white, transparent); }
+.trusted-fade-right { right: 0; background: linear-gradient(-90deg, white, transparent); }
+
+.trusted-track {
+  overflow: hidden;
+}
+
+.trusted-list {
+  display: flex;
+  align-items: center;
+  gap: 3rem;
+  animation: trusted-scroll 28s linear infinite;
+  width: max-content;
+}
+
+.trusted-list:hover {
+  animation-play-state: paused;
+}
+
+@keyframes trusted-scroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* ── Logo Mark ── */
+.trusted-logo-mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  padding: 0 1.5rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.75rem;
+  background: var(--color-white);
+  cursor: default;
+  flex-shrink: 0;
+  filter: grayscale(1) opacity(0.45);
+  transition: filter 350ms ease, transform 250ms ease, border-color 250ms ease, box-shadow 250ms ease;
+}
+
+.trusted-logo-mark:hover {
+  filter: grayscale(0) opacity(1);
+  transform: translateY(-2px);
+  border-color: var(--card-accent, var(--color-border));
+  box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+}
+
+.trusted-logo-text {
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--brand-color, var(--color-text-primary));
+  white-space: nowrap;
+  font-family: var(--font-family);
+}

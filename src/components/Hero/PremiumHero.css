@@ -1,0 +1,77 @@
+/* ═══════════════════════════════════════════════════════
+   PREMIUM HERO — Additional CSS (non-Tailwind overrides)
+   ═══════════════════════════════════════════════════════ */
+
+/* ── Branding section base ── */
+.premium-branding {
+  /* box-shadow for depth */
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.12);
+}
+
+/* ── Cutout ::after pseudo-element ──
+   Creates an inverted-radius "melting" effect at
+   the bottom-right corner of the white branding block.
+   The large white box-shadow peeks behind the curved
+   transparent background to fill the corner gap. */
+.premium-branding::after {
+  content: '';
+  position: absolute;
+  right: -80px;
+  bottom: 0;
+  width: 80px;
+  height: 80px;
+  background: transparent;
+  /* This box-shadow IS the white fill — no background needed */
+  box-shadow: -40px 40px 0 0 #ffffff;
+  border-bottom-left-radius: 40px;
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* ── Mobile drawer transition timing ── */
+.premium-hero-root [id="premium-mobile-drawer"] {
+  transition: transform 0.38s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ── Suppress MainLayout Navbar on the home page
+   when PremiumHero is rendered so both don't show ── */
+.premium-hero-root ~ * .navbar {
+  display: none;
+}
+
+/* ── Custom scroll hint animation ── */
+@keyframes scroll-hint {
+  0%, 100% { transform: translateY(0);   opacity: 0.5; }
+  50%       { transform: translateY(6px); opacity: 1; }
+}
+
+/* ── Hover shimmer on promo card arrow ── */
+#premium-promo-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: radial-gradient(circle at 40% 40%, rgba(255,255,255,0.18), transparent 70%);
+  pointer-events: none;
+}
+
+/* ── Responsive overrides ── */
+
+/* Hide logo text on very small screens, keep icon */
+@media (max-width: 380px) {
+  .premium-branding > div:nth-child(2) {
+    display: none;
+  }
+}
+
+/* Reduce branding padding on tablet */
+@media (max-width: 768px) {
+  .premium-branding {
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+    gap: 16px !important;
+  }
+  .premium-branding > div:nth-child(2) span:last-child {
+    font-size: 28px !important;
+  }
+}

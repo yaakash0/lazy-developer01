@@ -1,0 +1,424 @@
+/* ═══════════════════════════════════════════════════════
+   NAVBAR — Styles
+   ═══════════════════════════════════════════════════════ */
+
+/* ─── Header Shell ─── */
+.navbar {
+  position: sticky;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--navbar-height);
+  background-color: var(--color-white);
+  z-index: var(--z-navbar);
+  transition: box-shadow var(--transition-base),
+              background-color var(--transition-base);
+}
+
+.navbar--scrolled {
+  box-shadow: var(--shadow-navbar);
+}
+
+/* ─── Inner Layout ─── */
+.navbar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+  gap: var(--space-lg);
+}
+
+/* ═══════════════════════════════════════════════════════
+   LOGO
+   ═══════════════════════════════════════════════════════ */
+
+.navbar__logo {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  text-decoration: none;
+  flex-shrink: 0;
+  transition: opacity var(--transition-base);
+}
+
+.navbar__logo:hover {
+  opacity: 0.85;
+}
+
+.navbar__logo-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: var(--radius-lg);
+  background: var(--gradient-primary);
+  color: var(--color-white);
+  flex-shrink: 0;
+}
+
+.navbar__logo-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.navbar__logo-lazy {
+  font-size: 0.7rem;
+  font-weight: var(--font-weight-medium);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+}
+
+.navbar__logo-dev {
+  font-size: 1.15rem;
+  font-weight: var(--font-weight-bold);
+  color: var(--color-black);
+  letter-spacing: -0.02em;
+}
+
+/* ═══════════════════════════════════════════════════════
+   DESKTOP LINKS
+   ═══════════════════════════════════════════════════════ */
+
+.navbar__links {
+  display: flex;
+  align-items: center;
+  gap: 0.15rem;
+  list-style: none;
+}
+
+.navbar__link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.5rem 0.85rem;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-secondary);
+  text-decoration: none;
+  border-radius: var(--radius-md);
+  transition: color var(--transition-base),
+              background-color var(--transition-base);
+  white-space: nowrap;
+}
+
+.navbar__link:hover {
+  color: var(--color-primary);
+  background-color: var(--color-primary-50);
+}
+
+.navbar__link--active {
+  color: var(--color-primary);
+  font-weight: var(--font-weight-semibold);
+}
+
+/* Active indicator dot */
+.navbar__link-indicator {
+  position: absolute;
+  bottom: 2px;
+  left: 50%;
+  transform: translateX(-50%) scaleX(0);
+  width: 18px;
+  height: 2.5px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-primary);
+  transition: transform var(--transition-base);
+}
+
+.navbar__link--active .navbar__link-indicator {
+  transform: translateX(-50%) scaleX(1);
+}
+
+/* ═══════════════════════════════════════════════════════
+   DESKTOP CTA BUTTON
+   ═══════════════════════════════════════════════════════ */
+
+.navbar__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.65rem 1.35rem;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-white);
+  background: var(--gradient-primary);
+  border-radius: var(--radius-full);
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: transform var(--transition-base),
+              box-shadow var(--transition-base),
+              opacity var(--transition-base);
+}
+
+.navbar__cta:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.35);
+}
+
+.navbar__cta:active {
+  transform: translateY(0);
+}
+
+.navbar__cta-arrow {
+  transition: transform var(--transition-base);
+}
+
+.navbar__cta:hover .navbar__cta-arrow {
+  transform: translateX(3px);
+}
+
+/* ═══════════════════════════════════════════════════════
+   HAMBURGER (Mobile)
+   ═══════════════════════════════════════════════════════ */
+
+.navbar__hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  position: relative;
+  z-index: calc(var(--z-overlay) + 10);
+  transition: background-color var(--transition-base);
+}
+
+.navbar__hamburger:hover {
+  background-color: var(--color-bg-light);
+}
+
+.navbar__hamburger-line {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background-color: var(--color-black);
+  border-radius: var(--radius-full);
+  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+              opacity 0.25s ease,
+              background-color var(--transition-base);
+  transform-origin: center;
+}
+
+/* Hamburger → X animation */
+.navbar__hamburger--open .navbar__hamburger-line:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+  background-color: var(--color-white);
+}
+
+.navbar__hamburger--open .navbar__hamburger-line:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0);
+}
+
+.navbar__hamburger--open .navbar__hamburger-line:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+  background-color: var(--color-white);
+}
+
+.navbar__hamburger--open:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* ═══════════════════════════════════════════════════════
+   MOBILE MENU OVERLAY
+   ═══════════════════════════════════════════════════════ */
+
+.navbar__mobile {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-overlay);
+  background-color: var(--color-bg-dark);
+  overflow-y: auto;
+}
+
+.navbar__mobile-inner {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100%;
+  padding: 6rem var(--container-padding) 2.5rem;
+}
+
+.navbar__mobile-close {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  color: var(--color-white);
+  border-radius: var(--radius-md);
+  transition: background-color var(--transition-base);
+  /* This is a fallback close button; hamburger X also works */
+  display: none;
+}
+
+/* ─── Mobile Links List ─── */
+.navbar__mobile-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  list-style: none;
+}
+
+.navbar__mobile-link {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 0.5rem;
+  text-decoration: none;
+  border-radius: var(--radius-lg);
+  transition: background-color var(--transition-base),
+              padding-left var(--transition-base);
+}
+
+.navbar__mobile-link:hover {
+  background-color: rgba(255, 255, 255, 0.06);
+  padding-left: 1rem;
+}
+
+.navbar__mobile-link-number {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-primary-light);
+  font-variant-numeric: tabular-nums;
+  min-width: 1.5rem;
+}
+
+.navbar__mobile-link-label {
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-white);
+  flex: 1;
+  transition: color var(--transition-base);
+}
+
+.navbar__mobile-link--active .navbar__mobile-link-label {
+  color: var(--color-primary-light);
+}
+
+.navbar__mobile-link-arrow {
+  color: var(--color-text-muted);
+  opacity: 0;
+  transform: translateX(-8px);
+  transition: opacity var(--transition-base),
+              transform var(--transition-base);
+}
+
+.navbar__mobile-link:hover .navbar__mobile-link-arrow {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* ─── Mobile CTA ─── */
+.navbar__mobile-cta-wrap {
+  margin-top: 2.5rem;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.navbar__mobile-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 2rem;
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-white);
+  background: var(--gradient-primary);
+  border-radius: var(--radius-full);
+  text-decoration: none;
+  transition: box-shadow var(--transition-base),
+              transform var(--transition-base);
+}
+
+.navbar__mobile-cta:hover {
+  box-shadow: 0 8px 25px rgba(37, 99, 235, 0.4);
+  transform: translateY(-2px);
+}
+
+/* ─── Mobile Footer ─── */
+.navbar__mobile-footer {
+  margin-top: 2.5rem;
+}
+
+.navbar__mobile-email {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+  margin-bottom: 0.25rem;
+}
+
+.navbar__mobile-tagline {
+  font-size: var(--font-size-xs);
+  color: rgba(148, 163, 184, 0.5);
+}
+
+/* ═══════════════════════════════════════════════════════
+   RESPONSIVE
+   ═══════════════════════════════════════════════════════ */
+
+/* ─── Show hamburger, hide desktop items below 1024px ─── */
+@media (max-width: 1023px) {
+  .navbar__links {
+    display: none;
+  }
+
+  .navbar__cta {
+    display: none;
+  }
+
+  .navbar__hamburger {
+    display: flex;
+  }
+}
+
+/* ─── Tablet adjustments ─── */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .navbar__link {
+    padding: 0.5rem 0.55rem;
+    font-size: 0.8rem;
+  }
+
+  .navbar__cta {
+    padding: 0.6rem 1rem;
+    font-size: 0.8rem;
+  }
+}
+
+/* ─── Larger desktop ─── */
+@media (min-width: 1440px) {
+  .navbar__link {
+    padding: 0.5rem 1rem;
+    font-size: var(--font-size-sm);
+  }
+}
+
+/* ─── Mobile small ─── */
+@media (max-width: 479px) {
+  .navbar__mobile-link-label {
+    font-size: var(--font-size-xl);
+  }
+
+  .navbar__mobile-link {
+    padding: 0.85rem 0.5rem;
+  }
+}
+
+/* ─── Very small (320px) ─── */
+@media (max-width: 374px) {
+  .navbar__logo-text {
+    display: none;
+  }
+
+  .navbar__mobile-link-label {
+    font-size: var(--font-size-lg);
+  }
+}
